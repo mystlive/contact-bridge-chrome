@@ -1,0 +1,39 @@
+.cb-send-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  margin-left: 8px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 18px;
+  background: #188038;
+  color: #fff;
+  font: 500 14px/36px "Google Sans", Roboto, Arial, sans-serif;
+  letter-spacing: .25px;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  vertical-align: top;
+}
+.cb-send-btn:hover { background: #137333; }
+.cb-send-btn[aria-disabled="true"] { background: #9aa0a6; cursor: default; }
+
+.cb-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 36px;
+  transform: translateX(-50%);
+  z-index: 2147483647;
+  max-width: 80vw;
+  padding: 12px 20px;
+  border-radius: 8px;
+  background: #202124;
+  color: #fff;
+  font: 14px/20px Roboto, Arial, sans-serif;
+  box-shadow: 0 2px 10px rgba(0,0,0,.4);
+  opacity: 0;
+  transition: opacity .2s;
+  pointer-events: none;
+}
+.cb-toast.cb-show { opacity: 1; }
+.cb-toast.cb-error { background: #b3261e; }

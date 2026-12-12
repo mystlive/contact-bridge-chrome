@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "会社アドレスから送る(Chrome 拡張)",
+  "short_name": "contact-bridge",
+  "version": "0.1.0",
+  "description": "Gmail の作成画面に「contact@ から送る」ボタンを足す。押すと下書きに #send を付けて閉じ、contact-bridge が会社アドレスから送る。",
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "content_scripts": [
+    {
+      "matches": ["https://mail.google.com/*"],
+      "js": ["config.js", "content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
