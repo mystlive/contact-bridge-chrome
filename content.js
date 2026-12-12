@@ -43,7 +43,9 @@
   }
 
   function closeButton(root) {
-    return root.querySelector('[aria-label="保存して閉じる"], [aria-label="Save & close"], [data-tooltip="保存して閉じる"], [data-tooltip="Save & close"]');
+    // × は件名欄より外側(作成画面の dialog の見出し)にある
+    const scope = root.closest('[role="dialog"]') || root.parentElement || root;
+    return scope.querySelector('[aria-label="保存して閉じる"], [aria-label="Save & close"], [data-tooltip="保存して閉じる"], [data-tooltip="Save & close"]');
   }
 
   function setValue(input, value) {
@@ -54,12 +56,9 @@
     input.dispatchEvent(new Event('change', { bubbles: true }));
   }
 
-  function onClick(ev) {
-    ev.preventDefault(); ev.stopPropagation();
-    const btn = ev.currentTarget;
+  function onClick(btn, sendBtn) {
     if (btn.getAttribute('aria-disabled') === 'true') return;
-    const sendBtn = btn.previousElementSibling && btn.previousElementSibling.hasAttribute(MARK) ? btn.previousElementSibling : null;
-    const root = sendBtn && composeRoot(sendBtn);
+    const root = sendBtn.isConnected ? composeRoot(sendBtn) : null;
     if (!root) {
       toast('この返信欄では使えません。右上の「全画面表示」(↗)でポップアップにしてから押してください。', true);
       return;
@@ -95,8 +94,8 @@
       b.setAttribute('aria-label', CFG.address + ' から送る');
       b.setAttribute('data-tooltip', CFG.address + ' から送る(' + CFG.minutes + '以内に送信)');
       b.textContent = CFG.address.split('@')[0] + '@ から送る';
-      b.addEventListener('click', onClick, true);
-      b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') onClick(Object.assign(e, { currentTarget: b })); });
+      b.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); onClick(b, sendBtn); }, true);
+      b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick(b, sendBtn); } });
       // 送信ボタンは「送信」と「▾」の 2 つ組。その組の右隣に置く
       const group = sendBtn.parentElement;
       if (group && group.parentElement) group.parentElement.insertBefore(b, group.nextSibling);
