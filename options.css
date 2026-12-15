@@ -1,0 +1,24 @@
+:root {
+  color-scheme: light dark;
+  font: 15px/1.55 "Segoe UI", Meiryo, sans-serif;
+}
+
+main { max-width: 640px; margin: 40px auto; padding: 0 20px; }
+h1 { font-size: 28px; margin: 0 0 22px; }
+h2 { font-size: 18px; margin: 0 0 12px; }
+section, form { margin-bottom: 18px; padding: 20px; border: 1px solid GrayText; border-radius: 12px; }
+ul { list-style: none; margin: 0; padding: 0; }
+li + li { margin-top: 10px; }
+.sender, .row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.sender-info { flex: 1; overflow-wrap: anywhere; }
+label { display: grid; gap: 4px; min-width: 0; margin-bottom: 12px; }
+label span, .sender small { display: block; font-size: 13px; }
+fieldset { margin: 0 0 12px; padding: 12px; border: 1px solid GrayText; border-radius: 8px; }
+fieldset label:last-child { margin-bottom: 0; }
+.row label { flex: 1 1 130px; margin-bottom: 12px; }
+input, select, textarea, button { box-sizing: border-box; border: 1px solid GrayText; border-radius: 6px; padding: 7px 10px; font: inherit; }
+textarea { resize: vertical; }
+button { cursor: pointer; }
+button:disabled { cursor: wait; }
+button[type="submit"] { color: white; border-color: #137333; background: #137333; }
+#status { min-height: 1.55em; }

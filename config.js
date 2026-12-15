@@ -1,7 +1,12 @@
-// 会社ごとの設定。配布用の zip を作るときに tools/make_zip.py がここだけ差し替える。
-// ここに書くのは表示用の文字列だけで、合言葉や URL は含まない(送信は本人の Apps Script が行う)。
+// 会社ごとの設定(見本)。配布するときは会社の値に書き換える。
+// accounts: Gmail アドレス → その人が使える差出人キー。キーは contact-bridge の CONFIG.IDENTITIES と受け口の設定に揃える。
+// domain:   差出人アドレスのドメイン(ボタンには「キー@domain から送る」と出る)
+// cc:       送信前の確認画面に出す、自動で追加される Cc。実際に足すのは contact-bridge 側
 const CB_CONFIG = {
-  address: 'contact@example.test',   // ボタンや案内に表示する会社アドレス
-  tag: '#send',                       // contact-bridge(Apps Script)が拾う件名の印。Code.gs の CONFIG.TAG と同じにする
-  minutes: '1〜2 分',                 // 「〜以内に送信されます」の案内
+  accounts: {
+    'staff-a@example.test': ['contact', 'staff-a'],
+    'staff-b@example.test': ['contact', 'staff-b'],
+  },
+  domain: 'example.test',
+  cc: ['contact@example.test'],
 };

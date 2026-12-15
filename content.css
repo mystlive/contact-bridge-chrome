@@ -1,3 +1,9 @@
+.cb-send-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
 .cb-send-btn {
   display: inline-flex;
   align-items: center;
@@ -16,7 +22,19 @@
   vertical-align: top;
 }
 .cb-send-btn:hover { background: #137333; }
-.cb-send-btn[aria-disabled="true"] { background: #9aa0a6; cursor: default; }
+.cb-send-btn:disabled { background: #9aa0a6; cursor: default; }
+
+.cb-confirm {
+  max-width: min(480px, 85vw);
+  border: 0;
+  border-radius: 12px;
+  padding: 24px;
+  font: 14px/1.5 Roboto, Arial, sans-serif;
+  overflow-wrap: anywhere;
+}
+.cb-confirm::backdrop { background: rgb(0 0 0 / 35%); }
+.cb-confirm h2 { margin-top: 0; font-size: 18px; }
+.cb-confirm button { margin: 12px 8px 0 0; padding: 6px 12px; cursor: pointer; }
 
 .cb-toast {
   position: fixed;

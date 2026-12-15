@@ -1,14 +1,17 @@
 {
   "manifest_version": 3,
-  "name": "会社アドレスから送る(Chrome 拡張)",
-  "short_name": "contact-bridge",
-  "version": "0.1.0",
-  "description": "Gmail の作成画面に「contact@ から送る」ボタンを足す。押すと下書きに #send を付けて閉じ、contact-bridge が会社アドレスから送る。",
+  "name": "ANGEWORKのアドレスから送る",
+  "short_name": "ANGEWORK送信",
+  "version": "0.2.3",
+  "description": "Gmail の作成画面で確認済みの差出人を選び、指定のCcを追加して送信します。",
+  "permissions": ["storage"],
+  "optional_host_permissions": ["https://*/*"],
+  "options_ui": { "page": "options.html", "open_in_tab": true },
   "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
   "content_scripts": [
     {
       "matches": ["https://mail.google.com/*"],
-      "js": ["config.js", "content.js"],
+      "js": ["config.js", "profiles.js", "content.js"],
       "css": ["content.css"],
       "run_at": "document_idle"
     }
